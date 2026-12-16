@@ -11,6 +11,9 @@ pub mod windows;
 #[cfg(windows)]
 pub mod win_device;
 
+#[cfg(windows)]
+pub mod windows_local_priority;
+
 #[cfg(target_os = "macos")]
 pub mod macos;
 

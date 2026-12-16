@@ -910,6 +910,8 @@ pub fn handle_mouse(
         return;
     }
     #[cfg(windows)]
+    let simulate = simulate && !crate::platform::windows_local_priority::drop_mouse(evt);
+    #[cfg(windows)]
     crate::portable_service::client::handle_mouse(evt, conn, username, argb, simulate, show_cursor);
     #[cfg(not(windows))]
     handle_mouse_(evt, conn, username, argb, simulate, show_cursor);
@@ -1577,6 +1579,9 @@ pub fn handle_key(evt: &KeyEvent) {
 #[inline]
 #[cfg(target_os = "windows")]
 pub fn handle_key(evt: &KeyEvent) {
+    if crate::platform::windows_local_priority::drop_key(evt) {
+        return;
+    }
     crate::portable_service::client::handle_key(evt);
 }
 
